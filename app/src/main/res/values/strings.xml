@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بُرهان</string>
+    <string name="splash_tagline">رفيقك في رحلتك الإيمانية</string>
+
+    <!-- Auth -->
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_subtitle">أهلاً بك في بُرهان</string>
+    <string name="register_title">إنشاء حساب</string>
+    <string name="register_subtitle">حسابك خاص بك، وبياناتك منفصلة تماماً عن باقي أفراد العائلة</string>
+    <string name="field_name">الاسم</string>
+    <string name="field_email">البريد الإلكتروني</string>
+    <string name="field_password">كلمة المرور</string>
+    <string name="field_password_confirm">تأكيد كلمة المرور</string>
+    <string name="password_hint">كلمة المرور 8 أحرف على الأقل</string>
+    <string name="password_show">إظهار كلمة المرور</string>
+    <string name="password_hide">إخفاء كلمة المرور</string>
+    <string name="action_login">دخول</string>
+    <string name="action_register">إنشاء الحساب</string>
+    <string name="action_google">الدخول بحساب Google</string>
+    <string name="action_go_register">ليس لديك حساب؟ أنشئ حساباً</string>
+    <string name="action_go_login">لديك حساب؟ سجّل الدخول</string>
+    <string name="or_divider">أو</string>
+    <string name="google_not_configured">الدخول بـ Google غير مُفعّل في هذا الإصدار. استخدم البريد الإلكتروني وكلمة المرور.</string>
+
+    <!-- Auth errors -->
+    <string name="err_name_empty">اكتب اسمك من فضلك</string>
+    <string name="err_email_invalid">البريد الإلكتروني غير صحيح</string>
+    <string name="err_password_empty">اكتب كلمة المرور</string>
+    <string name="err_password_short">كلمة المرور يجب ألا تقل عن 8 أحرف</string>
+    <string name="err_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="err_email_taken">هذا البريد مسجّل بالفعل على هذا الجهاز. جرّب تسجيل الدخول</string>
+    <string name="err_wrong_credentials">البريد أو كلمة المرور غير صحيحة</string>
+    <string name="err_use_google">هذا الحساب مسجّل بحساب Google. استخدم زر الدخول بـ Google</string>
+    <string name="err_google_email_password">هذا البريد مسجّل بكلمة مرور. سجّل الدخول بالبريد وكلمة المرور</string>
+    <string name="err_google_no_account">لا يوجد حساب Google على هذا الجهاز. أضف حساباً من إعدادات الهاتف ثم أعد المحاولة</string>
+    <string name="err_google_failed">تعذّر الدخول بحساب Google. تأكد من الإنترنت وأعد المحاولة</string>
+    <string name="err_unknown">حدث خطأ غير متوقع. أعد المحاولة</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_prayer">الصلاة</string>
+    <string name="tab_quran">القرآن</string>
+    <string name="tab_adhkar">الأذكار</string>
+    <string name="tab_more">المزيد</string>
+    <string name="coming_message">هذا القسم لم يُبنَ بعد، وسيكون ضمن المرحلة %1$d. لا توجد بيانات لعرضها الآن.</string>
+    <string name="cd_back">رجوع</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_account">الحساب والملف الشخصي</string>
+    <string name="settings_provider_password">حساب بالبريد الإلكتروني وكلمة المرور</string>
+    <string name="settings_provider_google">حساب Google</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_system">حسب الهاتف</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_phase">إصدار تجريبي: المرحلة 1 (الأساس والحسابات).</string>
+    <string name="settings_logout">تسجيل الخروج</string>
+    <string name="logout_confirm_title">تسجيل الخروج؟</string>
+    <string name="logout_confirm_message">ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مرة أخرى في أي وقت.</string>
+    <string name="confirm_logout_yes">نعم، اخرج</string>
+    <string name="cancel">إلغاء</string>
+    <string name="loading">جارٍ التحميل…</string>
+</resources>

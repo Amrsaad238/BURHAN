@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon foreground: golden mosque + crescent, no text. Safe-zone aware (fits the 66dp circle). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateY="2.5">
+        <!-- Crescent -->
+        <path
+            android:fillColor="#F2CB6B"
+            android:pathData="M53.04,22.06 A8,8 0 1 0 61.36,33.14 A7,7 0 0 1 53.04,22.06 Z" />
+        <!-- Finial -->
+        <path
+            android:fillColor="#F2CB6B"
+            android:pathData="M53.2,37.5 H54.8 V44 H53.2 Z" />
+        <!-- Main dome -->
+        <path
+            android:fillColor="#F2CB6B"
+            android:pathData="M40,58 A14,14 0 0 1 68,58 Z" />
+        <!-- Prayer hall with arched door cut-out -->
+        <path
+            android:fillColor="#E3B04B"
+            android:fillType="evenOdd"
+            android:pathData="M34,58 H74 V78 H34 Z M49,78 V69 A5,5 0 0 1 59,69 V78 Z" />
+        <!-- Left minaret -->
+        <path
+            android:fillColor="#E3B04B"
+            android:pathData="M28.5,52 H33.5 V78 H28.5 Z M27.5,52 H34.5 L31,42.5 Z" />
+        <!-- Right minaret -->
+        <path
+            android:fillColor="#E3B04B"
+            android:pathData="M74.5,52 H79.5 V78 H74.5 Z M73.5,52 H80.5 L77,42.5 Z" />
+    </group>
+</vector>
