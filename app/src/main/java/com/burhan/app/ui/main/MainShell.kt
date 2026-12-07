@@ -1,7 +1,11 @@
 package com.burhan.app.ui.main
 
-import androidx.compose.animation.Crossfade
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,69 +18,155 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.burhan.app.BurhanApp
 import com.burhan.app.R
 import com.burhan.app.data.db.UserEntity
 import com.burhan.app.data.settings.UserSettingsRepository
+import com.burhan.app.ui.calendar.CalendarScreen
 import com.burhan.app.ui.components.BottomBarItem
 import com.burhan.app.ui.components.BurhanBottomBar
 import com.burhan.app.ui.components.BurhanScreenBackground
 import com.burhan.app.ui.components.BurhanTopBar
 import com.burhan.app.ui.components.EmptyState
+import com.burhan.app.ui.home.HomeScreen
+import com.burhan.app.ui.prayer.PrayerTimesScreen
+import com.burhan.app.ui.prayer.PrayerViewModel
+import com.burhan.app.ui.prayer.PrayerViewModelFactory
 import com.burhan.app.ui.settings.SettingsScreen
 import com.burhan.app.ui.theme.BurhanMotion
 
-private enum class MainTab(val labelRes: Int, val icon: ImageVector, val phase: Int) {
-    Home(R.string.tab_home, Icons.Filled.Home, 2),
-    Prayer(R.string.tab_prayer, Icons.Filled.Schedule, 2),
-    Quran(R.string.tab_quran, Icons.AutoMirrored.Filled.MenuBook, 4),
-    Adhkar(R.string.tab_adhkar, Icons.Filled.Favorite, 5),
-    More(R.string.tab_more, Icons.Filled.GridView, 1),
+private object Routes {
+    const val HOME = "home"
+    const val PRAYER = "prayer"
+    const val CALENDAR = "calendar"
+    const val QURAN = "quran"
+    const val ADHKAR = "adhkar"
+    const val MORE = "more"
+}
+
+private enum class MainTab(val route: String, val labelRes: Int, val icon: ImageVector, val phase: Int) {
+    Home(Routes.HOME, R.string.tab_home, Icons.Filled.Home, 2),
+    Prayer(Routes.PRAYER, R.string.tab_prayer, Icons.Filled.Schedule, 2),
+    Quran(Routes.QURAN, R.string.tab_quran, Icons.AutoMirrored.Filled.MenuBook, 4),
+    Adhkar(Routes.ADHKAR, R.string.tab_adhkar, Icons.Filled.Favorite, 5),
+    More(Routes.MORE, R.string.tab_more, Icons.Filled.GridView, 1),
 }
 
 /**
- * Phase 1 shell: five-tab bottom bar (RTL: "الرئيسية" is on the right). Sections that are not built yet
- * show an honest empty state — no fake content. "المزيد" shows the real settings built so far.
+ * Main shell: five-tab bottom bar (RTL: "الرئيسية" is on the right) driving a NavHost.
+ * Home / Prayer / Calendar are real (Phase 2). Quran and Adhkar are not built yet and say so honestly.
+ * The Calendar is a pushed screen under the Prayer tab. "المزيد" shows the real settings.
  */
 @Composable
 fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -> Unit) {
-    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val context = LocalContext.current
+    val container = remember { (context.applicationContext as BurhanApp).container }
+    val prayerFactory = remember(user.id) { PrayerViewModelFactory(container, user.id) }
+    val prayerVm: PrayerViewModel = viewModel(key = "prayer_${user.id}", factory = prayerFactory)
+
+    // ---- location permission: asked once on first use; the same launcher serves the settings switch ----
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        prayerVm.onPermissionResult(granted)
+    }
+    val requestLocationPermission: () -> Unit = {
+        permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+    }
+    val prayerPrefs by prayerVm.prefs.collectAsStateWithLifecycle()
+    LaunchedEffect(prayerPrefs?.autoLocation, prayerPrefs?.permissionAsked) {
+        val current = prayerPrefs ?: return@LaunchedEffect
+        if (current.autoLocation && !current.permissionAsked && !prayerVm.hasLocationPermission()) {
+            requestLocationPermission()
+        }
+    }
+    LaunchedEffect(user.id) { prayerVm.onAppStart() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { prayerVm.onAppStart() }
+
+    // ---- navigation ----
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val route = backStackEntry?.destination?.route
     val tabs = MainTab.entries
+    val selectedIndex = tabs.indexOfFirst { tab ->
+        tab.route == route || (tab == MainTab.Prayer && route == Routes.CALENDAR)
+    }.coerceAtLeast(0)
     val items = tabs.map { BottomBarItem(stringResource(it.labelRes), it.icon) }
+
+    val openCalendar: () -> Unit = {
+        navController.navigate(Routes.CALENDAR) { launchSingleTop = true }
+    }
 
     BurhanScreenBackground {
         Scaffold(
             containerColor = Color.Transparent,
-            bottomBar = { BurhanBottomBar(items, selected, onSelect = { selected = it }) },
+            bottomBar = {
+                BurhanBottomBar(items, selectedIndex, onSelect = { index ->
+                    navController.navigate(tabs[index].route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                })
+            },
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
-                Crossfade(
-                    targetState = selected,
-                    animationSpec = tween(BurhanMotion.Short),
-                    label = "mainTab",
-                ) { index ->
-                    val tab = tabs[index]
-                    if (tab == MainTab.More) {
+                NavHost(
+                    navController = navController,
+                    startDestination = Routes.HOME,
+                    modifier = Modifier.fillMaxSize(),
+                    enterTransition = { fadeIn(tween(BurhanMotion.Short)) },
+                    exitTransition = { fadeOut(tween(BurhanMotion.Short)) },
+                    popEnterTransition = { fadeIn(tween(BurhanMotion.Short)) },
+                    popExitTransition = { fadeOut(tween(BurhanMotion.Short)) },
+                ) {
+                    composable(Routes.HOME) {
+                        HomeScreen(vm = prayerVm, onOpenCalendar = openCalendar)
+                    }
+                    composable(Routes.PRAYER) {
+                        PrayerTimesScreen(
+                            vm = prayerVm,
+                            onOpenCalendar = openCalendar,
+                            onRequestLocationPermission = requestLocationPermission,
+                        )
+                    }
+                    composable(Routes.CALENDAR) {
+                        CalendarScreen(vm = prayerVm, onBack = { navController.popBackStack() })
+                    }
+                    composable(Routes.QURAN) { NotBuiltYet(MainTab.Quran) }
+                    composable(Routes.ADHKAR) { NotBuiltYet(MainTab.Adhkar) }
+                    composable(Routes.MORE) {
                         SettingsScreen(user = user, settings = settings, onLogout = onLogout)
-                    } else {
-                        Column(Modifier.fillMaxSize()) {
-                            BurhanTopBar(stringResource(tab.labelRes))
-                            EmptyState(
-                                icon = tab.icon,
-                                title = stringResource(tab.labelRes),
-                                message = stringResource(R.string.coming_message, tab.phase),
-                            )
-                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun NotBuiltYet(tab: MainTab) {
+    Column(Modifier.fillMaxSize()) {
+        BurhanTopBar(stringResource(tab.labelRes))
+        EmptyState(
+            icon = tab.icon,
+            title = stringResource(tab.labelRes),
+            message = stringResource(R.string.coming_message, tab.phase),
+        )
     }
 }

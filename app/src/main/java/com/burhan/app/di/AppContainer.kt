@@ -9,8 +9,14 @@ import com.burhan.app.data.auth.AuthRepository
 import com.burhan.app.data.auth.GoogleSignInHelper
 import com.burhan.app.data.auth.SessionStore
 import com.burhan.app.data.db.BurhanDatabase
+import com.burhan.app.data.db.MIGRATION_1_2
+import com.burhan.app.data.location.DeviceLocationClient
+import com.burhan.app.data.prayer.PrayerRepository
 import com.burhan.app.data.settings.UserSettingsRepository
 import com.burhan.app.ui.theme.ThemeMode
+import com.burhan.app.widget.PrayerWidget
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,13 +32,19 @@ class AppContainer(context: Context) {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val database: BurhanDatabase by lazy {
-        Room.databaseBuilder(appContext, BurhanDatabase::class.java, "burhan.db").build()
+        Room.databaseBuilder(appContext, BurhanDatabase::class.java, "burhan.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
     }
     val sessionStore: SessionStore by lazy { SessionStore(appContext) }
     val authRepository: AuthRepository by lazy { AuthRepository(database.userDao(), sessionStore) }
     val googleSignIn: GoogleSignInHelper by lazy {
         GoogleSignInHelper(appContext, BuildConfig.GOOGLE_WEB_CLIENT_ID)
     }
+
+    // Phase 2
+    val prayerRepository: PrayerRepository by lazy { PrayerRepository(database.prayerDayDao()) }
+    val deviceLocation: DeviceLocationClient by lazy { DeviceLocationClient(appContext) }
 
     private val settingsCache = ConcurrentHashMap<String, UserSettingsRepository>()
 
@@ -43,6 +55,17 @@ class AppContainer(context: Context) {
     val themeModeFlow: Flow<ThemeMode> by lazy {
         sessionStore.currentUserId.flatMapLatest { id ->
             if (id == null) flowOf(ThemeMode.DARK) else settingsFor(id).themeMode
+        }
+    }
+
+    /** Re-draws every placed prayer widget (after a city/location change). Never throws. */
+    suspend fun refreshWidgets() {
+        try {
+            PrayerWidget().updateAll(appContext)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // The widget is optional; a failed refresh must never affect the app.
         }
     }
 }

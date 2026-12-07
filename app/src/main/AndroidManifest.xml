@@ -4,6 +4,12 @@
     <!-- Needed only for Google sign-in (and later: online recitations, sync). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Phase 2: approximate location only (enough for prayer times). Requested at runtime, optional. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+
     <application
         android:name=".BurhanApp"
         android:allowBackup="false"
@@ -21,5 +27,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Phase 2: prayer-times home-screen widget (Jetpack Glance). -->
+        <receiver
+            android:name=".widget.PrayerWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_widget_info" />
+        </receiver>
     </application>
 </manifest>

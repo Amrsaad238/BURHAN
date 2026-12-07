@@ -57,11 +57,60 @@
     <string name="theme_system">حسب الهاتف</string>
     <string name="settings_about">حول التطبيق</string>
     <string name="about_version">الإصدار %1$s</string>
-    <string name="about_phase">إصدار تجريبي: المرحلة 1 (الأساس والحسابات).</string>
+    <string name="about_phase">إصدار تجريبي: المرحلة 2 (المواقيت والتقويم والودجت).</string>
     <string name="settings_logout">تسجيل الخروج</string>
     <string name="logout_confirm_title">تسجيل الخروج؟</string>
     <string name="logout_confirm_message">ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مرة أخرى في أي وقت.</string>
     <string name="confirm_logout_yes">نعم، اخرج</string>
     <string name="cancel">إلغاء</string>
     <string name="loading">جارٍ التحميل…</string>
+
+    <!-- Phase 2: prayer names -->
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <!-- Phase 2: home -->
+    <string name="home_next_prayer">الصلاة القادمة</string>
+    <string name="home_remaining">المتبقي على الصلاة</string>
+    <string name="home_today_times">مواقيت اليوم</string>
+    <string name="home_tomorrow_format">%1$s (غداً)</string>
+    <string name="prayer_updating">جارٍ تحديث المواقيت…</string>
+    <string name="location_current">موقعك الحالي</string>
+    <string name="location_label">الموقع: %1$s</string>
+
+    <!-- Phase 2: prayer times + settings -->
+    <string name="prayer_times_title">مواقيت الصلاة</string>
+    <string name="prayer_next_badge">القادمة</string>
+    <string name="prayer_open_calendar">عرض التقويم</string>
+    <string name="prayer_settings_section">إعدادات المواقيت</string>
+    <string name="prayer_calc_method">طريقة الحساب</string>
+    <string name="prayer_calc_method_value">الهيئة المصرية العامة للمساحة</string>
+    <string name="prayer_auto_location">تحديد الموقع تلقائياً</string>
+    <string name="prayer_auto_location_on">يستخدم موقع هاتفك التقريبي لحساب المواقيت</string>
+    <string name="prayer_auto_location_off">مغلق: تُستخدم المدينة المختارة</string>
+    <string name="prayer_city">المدينة</string>
+    <string name="prayer_city_choose">اختيار المدينة</string>
+    <string name="prayer_city_dialog_title">اختر مدينتك</string>
+    <string name="prayer_city_fallback_hint">تُستخدم هذه المدينة إذا تعذّر تحديد موقعك.</string>
+    <string name="prayer_status_locating">جارٍ تحديد موقعك…</string>
+    <string name="prayer_status_denied">لم يُسمح بالوصول للموقع، لذلك نستخدم مدينة %1$s. يمكنك السماح به من إعدادات التطبيق ثم تشغيل التحديد التلقائي.</string>
+    <string name="prayer_status_unavailable">تعذّر تحديد موقعك الآن، لذلك نستخدم مدينة %1$s.</string>
+    <string name="prayer_open_app_settings">فتح إعدادات التطبيق</string>
+    <string name="prayer_retry_location">إعادة المحاولة</string>
+
+    <!-- Phase 2: calendar -->
+    <string name="calendar_title">التقويم</string>
+    <string name="calendar_prev_month">الشهر السابق</string>
+    <string name="calendar_next_month">الشهر التالي</string>
+    <string name="calendar_go_current">العودة للشهر الحالي</string>
+    <string name="calendar_today">اليوم</string>
+
+    <!-- Phase 2: widget -->
+    <string name="widget_label">مواقيت الصلاة</string>
+    <string name="widget_description">الصلاة القادمة ومواقيت اليوم</string>
+    <string name="widget_error">تعذّر تحميل المواقيت</string>
 </resources>

@@ -12,6 +12,10 @@ datastore = "1.1.1"
 coroutines = "1.8.1"
 credentials = "1.3.0"
 googleid = "1.1.1"
+adhan = "1.2.1"
+playServicesLocation = "21.0.1"
+work = "2.9.1"
+glance = "1.1.0"
 junit = "4.13.2"
 
 [libraries]
@@ -35,6 +39,10 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
 androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
 googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+adhan = { group = "com.batoulapps.adhan", name = "adhan", version.ref = "adhan" }
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "glance" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
