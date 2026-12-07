@@ -46,12 +46,18 @@ class PrayerWidget : GlanceAppWidget() {
         val tomorrowFormat = context.getString(R.string.home_tomorrow_format, "%s")
         val errorText = context.getString(R.string.widget_error)
         provideContent {
-            WidgetContent(data, title, tomorrowFormat, errorText)
+            WidgetContent(context, data, title, tomorrowFormat, errorText)
         }
     }
 
     @Composable
-    private fun WidgetContent(data: WidgetData?, title: String, tomorrowFormat: String, errorText: String) {
+    private fun WidgetContent(
+        context: Context,
+        data: WidgetData?,
+        title: String,
+        tomorrowFormat: String,
+        errorText: String,
+    ) {
         val gold = BurhanPalette.Gold
         val ivory = BurhanPalette.IvoryText
         val muted = BurhanPalette.IvoryMuted

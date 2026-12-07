@@ -3,6 +3,7 @@ package com.burhan.app.ui.calendar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burhan.app.R
 import com.burhan.app.domain.prayer.DayTimes
 import com.burhan.app.domain.prayer.PrayerCalculator
+import com.burhan.app.domain.prayer.PrayerLocation
 import com.burhan.app.domain.prayer.PrayerType
 import com.burhan.app.ui.components.BurhanTopBar
 import com.burhan.app.ui.components.LoadingBlock
@@ -51,14 +53,15 @@ import java.time.YearMonth
 @Composable
 fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
     val location by vm.location.collectAsStateWithLifecycle()
+    val loc = location
 
-    if (location == null) {
+    if (loc == null) {
         LoadingBlock()
     } else {
         val month = YearMonth.now()
-        val days = remember(location, month) {
+        val days = remember(loc, month) {
             (1..month.lengthOfMonth()).map { day ->
-                PrayerCalculator.compute(month.atDay(day), location.latitude, location.longitude)
+                PrayerCalculator.compute(month.atDay(day), loc.latitude, loc.longitude)
             }
         }
         val today = LocalDate.now()
@@ -93,7 +96,12 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> Unit, onToday: () -> Unit) {
+private fun MonthHeader(
+    month: YearMonth,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    onToday: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -101,7 +109,6 @@ private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // RTL layout: the first child is on the right, so "previous" sits on the right.
             IconButton(onClick = onPrevious, modifier = Modifier.size(BurhanDimens.MinTouch)) {
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowLeft,
