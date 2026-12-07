@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import androidx.compose.material.icons.filled.DoNotDisturbOn
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,7 +47,13 @@ import com.burhan.app.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
 @Composable
-fun SettingsScreen(user: UserEntity, settings: UserSettingsRepository, onLogout: () -> Unit) {
+fun SettingsScreen(
+    user: UserEntity,
+    settings: UserSettingsRepository,
+    onLogout: () -> Unit,
+    onOpenAdhanSettings: () -> Unit = {},
+    onOpenDndSettings: () -> Unit = {},
+) {
     val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.DARK)
     val scope = rememberCoroutineScope()
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
@@ -106,6 +114,18 @@ fun SettingsScreen(user: UserEntity, settings: UserSettingsRepository, onLogout:
                 scope.launch { settings.setThemeMode(it) }
             }
         }
+
+        SectionTitle(stringResource(R.string.settings_prayer_alerts))
+        BurhanSecondaryButton(
+            text = stringResource(R.string.settings_adhan),
+            onClick = onOpenAdhanSettings,
+            icon = Icons.Filled.NotificationsActive,
+        )
+        BurhanSecondaryButton(
+            text = stringResource(R.string.settings_dnd),
+            onClick = onOpenDndSettings,
+            icon = Icons.Filled.DoNotDisturbOn,
+        )
 
         SectionTitle(stringResource(R.string.settings_about))
         BurhanCard {

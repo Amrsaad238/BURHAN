@@ -7,7 +7,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import android.content.Intent
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.action.actionStartActivity
@@ -46,18 +45,12 @@ class PrayerWidget : GlanceAppWidget() {
         val tomorrowFormat = context.getString(R.string.home_tomorrow_format, "%s")
         val errorText = context.getString(R.string.widget_error)
         provideContent {
-            WidgetContent(context, data, title, tomorrowFormat, errorText)
+            WidgetContent(data, title, tomorrowFormat, errorText)
         }
     }
 
     @Composable
-    private fun WidgetContent(
-        context: Context,
-        data: WidgetData?,
-        title: String,
-        tomorrowFormat: String,
-        errorText: String,
-    ) {
+    private fun WidgetContent(data: WidgetData?, title: String, tomorrowFormat: String, errorText: String) {
         val gold = BurhanPalette.Gold
         val ivory = BurhanPalette.IvoryText
         val muted = BurhanPalette.IvoryMuted
@@ -68,7 +61,7 @@ class PrayerWidget : GlanceAppWidget() {
                 .background(BurhanPalette.NavyDeep)
                 .cornerRadius(20.dp)
                 .padding(12.dp)
-                .clickable(actionStartActivity(intent = Intent(context, MainActivity::class.java))),
+                .clickable(actionStartActivity<MainActivity>()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalAlignment = Alignment.CenterVertically,
         ) {

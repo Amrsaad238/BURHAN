@@ -62,6 +62,7 @@ class AppContainer(context: Context) {
     suspend fun refreshWidgets() {
         try {
             PrayerWidget().updateAll(appContext)
+            com.burhan.app.work.PrayerTimeUpdateWorker.enqueueNow(appContext) // Phase 3: re-schedule adhan for the new place
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

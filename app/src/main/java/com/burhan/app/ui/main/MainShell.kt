@@ -49,6 +49,8 @@ import com.burhan.app.ui.home.HomeScreen
 import com.burhan.app.ui.prayer.PrayerTimesScreen
 import com.burhan.app.ui.prayer.PrayerViewModel
 import com.burhan.app.ui.prayer.PrayerViewModelFactory
+import com.burhan.app.ui.settings.AdhanSettingsScreen
+import com.burhan.app.ui.settings.DndSettingsScreen
 import com.burhan.app.ui.settings.SettingsScreen
 import com.burhan.app.ui.theme.BurhanMotion
 
@@ -59,6 +61,8 @@ private object Routes {
     const val QURAN = "quran"
     const val ADHKAR = "adhkar"
     const val MORE = "more"
+    const val ADHAN_SETTINGS = "adhan_settings"
+    const val DND_SETTINGS = "dnd_settings"
 }
 
 private enum class MainTab(val route: String, val labelRes: Int, val icon: ImageVector, val phase: Int) {
@@ -104,7 +108,9 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
     val route = backStackEntry?.destination?.route
     val tabs = MainTab.entries
     val selectedIndex = tabs.indexOfFirst { tab ->
-        tab.route == route || (tab == MainTab.Prayer && route == Routes.CALENDAR)
+        tab.route == route ||
+            (tab == MainTab.Prayer && route == Routes.CALENDAR) ||
+            (tab == MainTab.More && (route == Routes.ADHAN_SETTINGS || route == Routes.DND_SETTINGS))
     }.coerceAtLeast(0)
     val items = tabs.map { BottomBarItem(stringResource(it.labelRes), it.icon) }
 
@@ -151,8 +157,16 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
                     composable(Routes.QURAN) { NotBuiltYet(MainTab.Quran) }
                     composable(Routes.ADHKAR) { NotBuiltYet(MainTab.Adhkar) }
                     composable(Routes.MORE) {
-                        SettingsScreen(user = user, settings = settings, onLogout = onLogout)
+                        SettingsScreen(
+                            user = user,
+                            settings = settings,
+                            onLogout = onLogout,
+                            onOpenAdhanSettings = { navController.navigate(Routes.ADHAN_SETTINGS) { launchSingleTop = true } },
+                            onOpenDndSettings = { navController.navigate(Routes.DND_SETTINGS) { launchSingleTop = true } },
+                        )
                     }
+                    composable(Routes.ADHAN_SETTINGS) { AdhanSettingsScreen(userId = user.id) }
+                    composable(Routes.DND_SETTINGS) { DndSettingsScreen(userId = user.id) }
                 }
             }
         }

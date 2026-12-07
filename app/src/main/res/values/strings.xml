@@ -57,7 +57,7 @@
     <string name="theme_system">حسب الهاتف</string>
     <string name="settings_about">حول التطبيق</string>
     <string name="about_version">الإصدار %1$s</string>
-    <string name="about_phase">إصدار تجريبي: المرحلة 2 (المواقيت والتقويم والودجت).</string>
+    <string name="about_phase">إصدار تجريبي: المرحلة 3 (الأذان والتنبيهات ووضع الهدوء).</string>
     <string name="settings_logout">تسجيل الخروج</string>
     <string name="logout_confirm_title">تسجيل الخروج؟</string>
     <string name="logout_confirm_message">ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مرة أخرى في أي وقت.</string>
@@ -113,4 +113,9 @@
     <string name="widget_label">مواقيت الصلاة</string>
     <string name="widget_description">الصلاة القادمة ومواقيت اليوم</string>
     <string name="widget_error">تعذّر تحميل المواقيت</string>
+
+    <!-- Phase 3 -->
+    <string name="settings_prayer_alerts">الأذان والتنبيهات</string>
+    <string name="settings_adhan">إعدادات الأذان</string>
+    <string name="settings_dnd">وضع الهدوء</string>
 </resources>

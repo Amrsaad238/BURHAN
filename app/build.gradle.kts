@@ -20,8 +20,8 @@ android {
         applicationId = "com.burhan.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
     }
 
@@ -72,6 +72,9 @@ dependencies {
     implementation(libs.play.services.location)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.glance.appwidget)
+
+    // Phase 3: adhan playback
+    implementation(libs.androidx.media3.exoplayer)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

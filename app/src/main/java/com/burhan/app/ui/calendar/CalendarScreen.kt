@@ -27,7 +27,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,8 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.burhan.app.R
 import com.burhan.app.domain.prayer.DayTimes
-import com.burhan.app.domain.prayer.PrayerCalculator
-import com.burhan.app.domain.prayer.PrayerLocation
 import com.burhan.app.domain.prayer.PrayerType
 import com.burhan.app.ui.components.BurhanTopBar
 import com.burhan.app.ui.components.LoadingBlock
@@ -52,43 +49,37 @@ import java.time.YearMonth
 /** Month view: Gregorian + Hijri dates and all six times for every day, with previous/next month buttons. */
 @Composable
 fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
-    val location by vm.location.collectAsStateWithLifecycle()
-    val loc = location
+    val state by vm.calendar.collectAsStateWithLifecycle()
+    val month by vm.month.collectAsStateWithLifecycle()
 
-    if (loc == null) {
-        LoadingBlock()
-    } else {
-        val month = YearMonth.now()
-        val days = remember(loc, month) {
-            (1..month.lengthOfMonth()).map { day ->
-                PrayerCalculator.compute(month.atDay(day), loc.latitude, loc.longitude)
-            }
-        }
-        val today = LocalDate.now()
-
-        Column(Modifier.fillMaxSize()) {
-            BurhanTopBar(stringResource(R.string.calendar_title), onBack = onBack)
-            MonthHeader(
-                month = month,
-                onPrevious = { },
-                onNext = { },
-                onToday = { },
-            )
-            val listState = rememberLazyListState()
-            LaunchedEffect(Unit) {
-                val index = today.dayOfMonth - 1
-                listState.scrollToItem(index.coerceIn(0, (days.size - 1).coerceAtLeast(0)))
-            }
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                    start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                items(days, key = { it.dateKey }) { day ->
-                    DayCard(day = day, isToday = day.dateKey == today.toString())
+    Column(Modifier.fillMaxSize()) {
+        BurhanTopBar(stringResource(R.string.calendar_title), onBack = onBack)
+        MonthHeader(
+            month = month,
+            onPrevious = vm::previousMonth,
+            onNext = vm::nextMonth,
+            onToday = vm::currentMonth,
+        )
+        when (val current = state) {
+            CalendarUiState.Loading -> LoadingBlock()
+            is CalendarUiState.Ready -> {
+                val listState = rememberLazyListState()
+                val today = LocalDate.now()
+                LaunchedEffect(current.month) {
+                    val index = if (current.month == YearMonth.from(today)) today.dayOfMonth - 1 else 0
+                    listState.scrollToItem(index.coerceIn(0, (current.days.size - 1).coerceAtLeast(0)))
+                }
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                        start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    items(current.days, key = { it.dateKey }) { day ->
+                        DayCard(day = day, isToday = day.dateKey == today.toString())
+                    }
                 }
             }
         }
@@ -96,12 +87,7 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-private fun MonthHeader(
-    month: YearMonth,
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
-    onToday: () -> Unit,
-) {
+private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> Unit, onToday: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -109,6 +95,7 @@ private fun MonthHeader(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // RTL layout: the first child is on the right, so "previous" sits on the right.
             IconButton(onClick = onPrevious, modifier = Modifier.size(BurhanDimens.MinTouch)) {
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowLeft,
