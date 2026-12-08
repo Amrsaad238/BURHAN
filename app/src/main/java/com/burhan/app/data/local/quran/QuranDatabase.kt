@@ -8,7 +8,15 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [
         QuranMetaEntity::class, SurahEntity::class, AyahEntity::class, TafsirEntity::class,
-        UserQuranProgressEntity::class, UserBookmarkEntity::class, UserKhatmaPlanEntity::class
+        UserQuranProgressEntity::class, UserBookmarkEntity::class, 
+@Entity(tableName = "tafsir_cache")
+data class TafsirCacheEntity(
+    @PrimaryKey val ayahId: Int,
+    val tafsirText: String,
+    val source: String,
+    val lastUpdated: Long = System.currentTimeMillis()
+)
+UserKhatmaPlanEntity::class
     ],
     version = 1,
     exportSchema = false

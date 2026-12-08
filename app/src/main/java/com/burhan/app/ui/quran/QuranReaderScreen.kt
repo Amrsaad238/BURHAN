@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.burhan.app.data.repository.QuranRepository
+import com.burhan.app.data.repository.TafsirRepository
 import com.burhan.app.domain.quran.QuranAudioPlayer
 import com.burhan.app.domain.quran.QuranReciters
 import com.burhan.app.utils.ArabicNormalizer
@@ -32,6 +33,7 @@ private const val BASMALA_TEXT = "بِسْمِ ٱللَّهِ ٱلرَّحْمَ
 
 @Composable
 fun QuranReaderScreen(
+    tafsirRepository: TafsirRepository,
     userId: String,
     surahId: Int,
     startAyah: Int,
@@ -200,7 +202,7 @@ fun QuranReaderScreen(
     showTafsirDialog?.let { ayahId ->
         TafsirDialog(
             ayahId = ayahId,
-            repository = repository,
+            tafsirRepository = tafsirRepository,
             onDismiss = { showTafsirDialog = null }
         )
     }
@@ -234,12 +236,12 @@ fun QuranReaderScreen(
 }
 
 @Composable
-fun TafsirDialog(ayahId: Int, repository: QuranRepository, onDismiss: () -> Unit) {
+fun TafsirDialog(ayahId: Int, tafsirRepository: TafsirRepository, onDismiss: () -> Unit) {
     var tafsirText by remember { mutableStateOf("جاري التحميل...") }
     var source by remember { mutableStateOf("") }
 
     LaunchedEffect(ayahId) {
-        val t = repository.getTafsir(ayahId)
+        val t = tafsirRepository.getTafsir(surahId, ayahId)
         tafsirText = t?.text ?: "التفسير غير متاح لهذه الآية."
         source = t?.source.orEmpty()
     }

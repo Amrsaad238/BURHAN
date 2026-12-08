@@ -16,6 +16,7 @@ import com.burhan.app.data.settings.UserSettingsRepository
 import com.burhan.app.ui.theme.ThemeMode
 import com.burhan.app.data.local.quran.QuranDatabase
 import com.burhan.app.data.repository.QuranRepository
+import com.burhan.app.data.repository.TafsirRepository
 import com.burhan.app.domain.quran.QuranAudioPlayer
 import com.burhan.app.widget.PrayerWidget
 import androidx.glance.appwidget.updateAll
@@ -66,6 +67,7 @@ class AppContainer(context: Context) {
     val quranDatabase: QuranDatabase by lazy { QuranDatabase.getInstance(appContext) }
     val quranRepository: QuranRepository by lazy { QuranRepository(quranDatabase) }
     val quranAudioPlayer: QuranAudioPlayer by lazy { QuranAudioPlayer(appContext) }
+    val tafsirRepository: TafsirRepository by lazy { TafsirRepository(appContext) }
 
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {

@@ -164,6 +164,7 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
                             QuranMainScreen(
                                 userId = user.id,
                                 repository = container.quranRepository,
+                                tafsirRepository = container.tafsirRepository,
                                 audioPlayer = container.quranAudioPlayer,
                                 onOpenSurah = { surahId, ayahNumber ->
                                     navController.navigate("quran_reader/$surahId?ayah=$ayahNumber")
@@ -187,6 +188,7 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
                                 surahId = surahId,
                                 startAyah = ayah,
                                 repository = container.quranRepository,
+                                tafsirRepository = container.tafsirRepository,
                                 audioPlayer = container.quranAudioPlayer,
                                 onBack = { navController.popBackStack() }
                             )
