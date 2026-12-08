@@ -27,6 +27,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +53,7 @@ import java.time.YearMonth
 fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
     val state by vm.calendar.collectAsStateWithLifecycle()
     val month by vm.month.collectAsStateWithLifecycle()
+    val s = state
 
     Column(Modifier.fillMaxSize()) {
         BurhanTopBar(stringResource(R.string.calendar_title), onBack = onBack)
@@ -61,14 +63,14 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
             onNext = vm::nextMonth,
             onToday = vm::currentMonth,
         )
-        when (state) {
+        when (s) {
             is CalendarUiState.Loading -> LoadingBlock()
             is CalendarUiState.Ready -> {
                 val listState = rememberLazyListState()
                 val today = LocalDate.now()
-                LaunchedEffect(state.month) {
-                    val index = if (state.month == YearMonth.from(today)) today.dayOfMonth - 1 else 0
-                    listState.scrollToItem(index.coerceIn(0, (state.days.size - 1).coerceAtLeast(0)))
+                LaunchedEffect(s.month) {
+                    val index = if (s.month == YearMonth.from(today)) today.dayOfMonth - 1 else 0
+                    listState.scrollToItem(index.coerceIn(0, (s.days.size - 1).coerceAtLeast(0)))
                 }
                 LazyColumn(
                     state = listState,
@@ -78,11 +80,12 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
                     ),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    items(state.days, key = { it.dateKey }) { day ->
+                    items(s.days, key = { it.dateKey }) { day ->
                         DayCard(day = day, isToday = day.dateKey == today.toString())
                     }
                 }
             }
+            else -> LoadingBlock()
         }
     }
 }
@@ -96,7 +99,6 @@ private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            // RTL layout: the first child is on the right, so "previous" sits on the right.
             IconButton(onClick = onPrevious, modifier = Modifier.size(BurhanDimens.MinTouch)) {
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowLeft,
