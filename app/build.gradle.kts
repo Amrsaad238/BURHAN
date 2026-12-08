@@ -66,6 +66,7 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
+    implementation(libs.gson)
 
     // Phase 2: prayer times, location, widget
     implementation(libs.adhan)

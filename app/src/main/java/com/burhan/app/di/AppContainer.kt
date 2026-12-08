@@ -14,6 +14,9 @@ import com.burhan.app.data.location.DeviceLocationClient
 import com.burhan.app.data.prayer.PrayerRepository
 import com.burhan.app.data.settings.UserSettingsRepository
 import com.burhan.app.ui.theme.ThemeMode
+import com.burhan.app.data.local.quran.QuranDatabase
+import com.burhan.app.data.repository.QuranRepository
+import com.burhan.app.domain.quran.QuranAudioPlayer
 import com.burhan.app.widget.PrayerWidget
 import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CancellationException
@@ -24,6 +27,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
 /** Manual dependency injection (no Hilt) to keep the build simple. */
@@ -55,6 +59,17 @@ class AppContainer(context: Context) {
     val themeModeFlow: Flow<ThemeMode> by lazy {
         sessionStore.currentUserId.flatMapLatest { id ->
             if (id == null) flowOf(ThemeMode.DARK) else settingsFor(id).themeMode
+        }
+    }
+
+    // Phase 4: Quran
+    val quranDatabase: QuranDatabase by lazy { QuranDatabase.getInstance(appContext) }
+    val quranRepository: QuranRepository by lazy { QuranRepository(quranDatabase) }
+    val quranAudioPlayer: QuranAudioPlayer by lazy { QuranAudioPlayer(appContext) }
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            quranRepository.populateIfEmpty(appContext)
         }
     }
 

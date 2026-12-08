@@ -49,10 +49,14 @@ import com.burhan.app.ui.home.HomeScreen
 import com.burhan.app.ui.prayer.PrayerTimesScreen
 import com.burhan.app.ui.prayer.PrayerViewModel
 import com.burhan.app.ui.prayer.PrayerViewModelFactory
+import com.burhan.app.ui.quran.QuranMainScreen
+import com.burhan.app.ui.quran.QuranRtl
 import com.burhan.app.ui.settings.AdhanSettingsScreen
 import com.burhan.app.ui.settings.DndSettingsScreen
 import com.burhan.app.ui.settings.SettingsScreen
 import com.burhan.app.ui.theme.BurhanMotion
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 
 private object Routes {
     const val HOME = "home"
@@ -154,7 +158,43 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
                     composable(Routes.CALENDAR) {
                         CalendarScreen(vm = prayerVm, onBack = { navController.popBackStack() })
                     }
-                    composable(Routes.QURAN) { NotBuiltYet(MainTab.Quran) }
+                    // --- Quran Routes (Phase 4) ---
+                    composable(Routes.QURAN) {
+                        QuranRtl {
+                            QuranMainScreen(
+                                userId = user.id,
+                                repository = container.quranRepository,
+                                audioPlayer = container.quranAudioPlayer,
+                                onOpenSurah = { surahId, ayahNumber ->
+                                    navController.navigate("quran_reader/$surahId?ayah=$ayahNumber")
+                                },
+                                onAboutClick = { navController.navigate("quran_about") }
+                            )
+                        }
+                    }
+                    composable(
+                        route = "quran_reader/{surahId}?ayah={ayah}",
+                        arguments = listOf(
+                            navArgument("surahId") { type = NavType.IntType },
+                            navArgument("ayah") { type = NavType.IntType; defaultValue = 1 }
+                        )
+                    ) { backStackEntry ->
+                        val surahId = backStackEntry.arguments?.getInt("surahId") ?: 1
+                        val ayah = backStackEntry.arguments?.getInt("ayah") ?: 1
+                        QuranRtl {
+                            com.burhan.app.ui.quran.QuranReaderScreen(
+                                userId = user.id,
+                                surahId = surahId,
+                                startAyah = ayah,
+                                repository = container.quranRepository,
+                                audioPlayer = container.quranAudioPlayer,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
+                    }
+                    composable("quran_about") {
+                        QuranRtl { com.burhan.app.ui.quran.QuranAboutScreen(onBack = { navController.popBackStack() }) }
+                    }
                     composable(Routes.ADHKAR) { NotBuiltYet(MainTab.Adhkar) }
                     composable(Routes.MORE) {
                         SettingsScreen(

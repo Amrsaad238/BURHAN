@@ -1,0 +1,14 @@
+[
+  {"id": 1, "surahId": 1, "ayahNumber": 1, "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 2, "surahId": 1, "ayahNumber": 2, "text": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 3, "surahId": 1, "ayahNumber": 3, "text": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 4, "surahId": 1, "ayahNumber": 4, "text": "مَٰلِكِ يَوْمِ ٱلدِّينِ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 5, "surahId": 1, "ayahNumber": 5, "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 6, "surahId": 1, "ayahNumber": 6, "text": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 7, "surahId": 1, "ayahNumber": 7, "text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 8, "surahId": 2, "ayahNumber": 1, "text": "الم", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 9, "surahId": 2, "ayahNumber": 2, "text": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 10, "surahId": 2, "ayahNumber": 3, "text": "ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 11, "surahId": 2, "ayahNumber": 4, "text": "وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْأَخِرَةِ هُمْ يُوقِنُونَ", "juz": 1, "hizb": 1, "sajda": false},
+  {"id": 12, "surahId": 2, "ayahNumber": 5, "text": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ", "juz": 1, "hizb": 1, "sajda": false}
+]
