@@ -53,7 +53,7 @@ fun KhatmaScreen(
                 }
                 Button(
                     onClick = {
-                        scope.launch { repository.saveKhatmaPlan(it.copy(completedPages = currentPlan.completedPages + 1)) }
+                        scope.launch { repository.saveKhatmaPlan(currentPlan.copy(completedPages = currentPlan.completedPages + 1)) }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = softGold, contentColor = deepNavy)

@@ -236,7 +236,7 @@ fun QuranReaderScreen(
 }
 
 @Composable
-fun TafsirDialog(ayahId: Int, tafsirRepository: TafsirRepository, onDismiss: () -> Unit) {
+fun TafsirDialog(ayahId: Int, surahId: Int, tafsirRepository: TafsirRepository, onDismiss: () -> Unit) {
     var tafsirText by remember { mutableStateOf("جاري التحميل...") }
     var source by remember { mutableStateOf("") }
 

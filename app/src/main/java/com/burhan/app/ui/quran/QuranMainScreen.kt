@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.burhan.app.data.repository.QuranLoadState
 import com.burhan.app.data.repository.QuranRepository
+import com.burhan.app.data.repository.TafsirRepository
 import com.burhan.app.domain.quran.QuranAudioPlayer
 import kotlinx.coroutines.launch
 
