@@ -32,12 +32,6 @@ data class AyahEntity(
     val sajda: Boolean
 )
 
-@Entity(tableName = "tafsir")
-data class TafsirEntity(
-    @PrimaryKey val ayahId: Int,
-    val text: String,
-    val source: String = DEFAULT_TAFSIR_SOURCE
-)
 
 @Entity(tableName = "user_quran_progress")
 data class UserQuranProgressEntity(
