@@ -57,7 +57,7 @@
     <string name="theme_system">حسب الهاتف</string>
     <string name="settings_about">حول التطبيق</string>
     <string name="about_version">الإصدار %1$s</string>
-    <string name="about_phase">إصدار تجريبي: المرحلة 3 (الأذان والتنبيهات ووضع الهدوء).</string>
+    <string name="about_phase">إصدار تجريبي: المرحلة 4 (القرآن الكريم).</string>
     <string name="settings_logout">تسجيل الخروج</string>
     <string name="logout_confirm_title">تسجيل الخروج؟</string>
     <string name="logout_confirm_message">ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مرة أخرى في أي وقت.</string>
