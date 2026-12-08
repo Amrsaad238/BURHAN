@@ -1,6 +1,7 @@
 package com.burhan.app.widget
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -45,12 +46,12 @@ class PrayerWidget : GlanceAppWidget() {
         val tomorrowFormat = context.getString(R.string.home_tomorrow_format, "%s")
         val errorText = context.getString(R.string.widget_error)
         provideContent {
-            WidgetContent(data, title, tomorrowFormat, errorText)
+            WidgetContent(context, data, title, tomorrowFormat, errorText)
         }
     }
 
     @Composable
-    private fun WidgetContent(data: WidgetData?, title: String, tomorrowFormat: String, errorText: String) {
+    private fun WidgetContent(context: Context, data: WidgetData?, title: String, tomorrowFormat: String, errorText: String) {
         val gold = BurhanPalette.Gold
         val ivory = BurhanPalette.IvoryText
         val muted = BurhanPalette.IvoryMuted
@@ -61,7 +62,7 @@ class PrayerWidget : GlanceAppWidget() {
                 .background(BurhanPalette.NavyDeep)
                 .cornerRadius(20.dp)
                 .padding(12.dp)
-                .clickable(actionStartActivity<MainActivity>()),
+                .clickable(actionStartActivity(intent = Intent(context, MainActivity::class.java))),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalAlignment = Alignment.CenterVertically,
         ) {

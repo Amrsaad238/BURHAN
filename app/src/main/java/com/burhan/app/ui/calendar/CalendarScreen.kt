@@ -39,6 +39,7 @@ import com.burhan.app.domain.prayer.DayTimes
 import com.burhan.app.domain.prayer.PrayerType
 import com.burhan.app.ui.components.BurhanTopBar
 import com.burhan.app.ui.components.LoadingBlock
+import com.burhan.app.ui.prayer.CalendarUiState
 import com.burhan.app.ui.prayer.PrayerViewModel
 import com.burhan.app.ui.theme.BurhanDimens
 import com.burhan.app.ui.theme.BurhanTheme
@@ -60,14 +61,14 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
             onNext = vm::nextMonth,
             onToday = vm::currentMonth,
         )
-        when (val current = state) {
-            CalendarUiState.Loading -> LoadingBlock()
+        when (state) {
+            is CalendarUiState.Loading -> LoadingBlock()
             is CalendarUiState.Ready -> {
                 val listState = rememberLazyListState()
                 val today = LocalDate.now()
-                LaunchedEffect(current.month) {
-                    val index = if (current.month == YearMonth.from(today)) today.dayOfMonth - 1 else 0
-                    listState.scrollToItem(index.coerceIn(0, (current.days.size - 1).coerceAtLeast(0)))
+                LaunchedEffect(state.month) {
+                    val index = if (state.month == YearMonth.from(today)) today.dayOfMonth - 1 else 0
+                    listState.scrollToItem(index.coerceIn(0, (state.days.size - 1).coerceAtLeast(0)))
                 }
                 LazyColumn(
                     state = listState,
@@ -77,7 +78,7 @@ fun CalendarScreen(vm: PrayerViewModel, onBack: () -> Unit) {
                     ),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    items(current.days, key = { it.dateKey }) { day ->
+                    items(state.days, key = { it.dateKey }) { day ->
                         DayCard(day = day, isToday = day.dateKey == today.toString())
                     }
                 }
