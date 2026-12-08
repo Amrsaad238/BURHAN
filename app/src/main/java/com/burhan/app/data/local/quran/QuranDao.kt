@@ -31,8 +31,6 @@ interface QuranDao {
     @Query("SELECT * FROM ayahs WHERE surahId = :surahId ORDER BY ayahNumber ASC")
     fun getAyahsBySurah(surahId: Int): Flow<List<AyahEntity>>
 
-    @Query("SELECT * FROM tafsir WHERE ayahId = :ayahId")
-    suspend fun getTafsir(ayahId: Int): TafsirEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSurahs(surahs: List<SurahEntity>)
@@ -40,8 +38,6 @@ interface QuranDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAyahs(ayahs: List<AyahEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertTafsir(tafsir: List<TafsirEntity>)
 
     @Query("SELECT * FROM ayahs WHERE normalizedText LIKE '%' || :normalizedQuery || '%' LIMIT 50")
     suspend fun searchAyahs(normalizedQuery: String): List<AyahEntity>
