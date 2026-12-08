@@ -202,6 +202,7 @@ fun QuranReaderScreen(
     showTafsirDialog?.let { ayahId ->
         TafsirDialog(
             ayahId = ayahId,
+            surahId = surahId,
             tafsirRepository = tafsirRepository,
             onDismiss = { showTafsirDialog = null }
         )

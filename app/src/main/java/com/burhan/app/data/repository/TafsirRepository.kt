@@ -16,7 +16,7 @@ class TafsirRepository(private val context: Context) {
         val cached = cacheDao.getTafsir(ayahId)
         if (cached != null && isOnline()) {
             return TafsirEntity(
-                surah = cached.surahId ?: surahId,
+                surah = surahId,
                 ayah = cached.ayahId ?: ayahId,
                 text = cached.tafsirText,
                 source = cached.source ?: "تفسير ابن كثير"

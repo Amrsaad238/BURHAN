@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 fun QuranMainScreen(
     userId: String,
     repository: QuranRepository,
+    tafsirRepository: TafsirRepository,
     audioPlayer: QuranAudioPlayer,
     onOpenSurah: (surahId: Int, ayahNumber: Int) -> Unit,
     onAboutClick: () -> Unit
