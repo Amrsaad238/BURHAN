@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -55,6 +56,7 @@ import com.burhan.app.ui.settings.AdhanSettingsScreen
 import com.burhan.app.ui.settings.DndSettingsScreen
 import com.burhan.app.ui.settings.SettingsScreen
 import com.burhan.app.ui.theme.BurhanMotion
+import com.burhan.quran.ui.QuranSection
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 
@@ -118,6 +120,14 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
     }.coerceAtLeast(0)
     val items = tabs.map { BottomBarItem(stringResource(it.labelRes), it.icon) }
 
+    // Hide bottom bar on Quran routes (QuranSection + reader + about)
+    val hideBottomBar = remember(navController) {
+        derivedStateOf {
+            val route = navController.currentBackStackEntryAsState().value?.destination?.route
+            route?.startsWith("quran") == true
+        }
+    }
+
     val openCalendar: () -> Unit = {
         navController.navigate(Routes.CALENDAR) { launchSingleTop = true }
     }
@@ -126,13 +136,15 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
         Scaffold(
             containerColor = Color.Transparent,
             bottomBar = {
-                BurhanBottomBar(items, selectedIndex, onSelect = { index ->
-                    navController.navigate(tabs[index].route) {
-                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                })
+                if (!hideBottomBar.value) {
+                    BurhanBottomBar(items, selectedIndex, onSelect = { index ->
+                        navController.navigate(tabs[index].route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    })
+                }
             },
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
@@ -161,15 +173,9 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
                     // --- Quran Routes (Phase 4) ---
                     composable(Routes.QURAN) {
                         QuranRtl {
-                            QuranMainScreen(
-                                userId = user.id,
-                                repository = container.quranRepository,
-                                tafsirRepository = container.tafsirRepository,
-                                audioPlayer = container.quranAudioPlayer,
-                                onOpenSurah = { surahId, ayahNumber ->
-                                    navController.navigate("quran_reader/$surahId?ayah=$ayahNumber")
-                                },
-                                onAboutClick = { navController.navigate("quran_about") }
+                            QuranSection(
+                                accountId = user.id,
+                                onExit = { navController.popBackStack() }
                             )
                         }
                     }
