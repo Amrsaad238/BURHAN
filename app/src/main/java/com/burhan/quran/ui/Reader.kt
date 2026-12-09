@@ -110,7 +110,9 @@ fun SurahReader(accountId: String, surah: Int, font: FontFamily, startAyah: Int?
                 }
             }
             if (showOptions) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center)
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    // Empty content for options overlay
+                }
             } else {
                 LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), state = list) {
                     items(ayahs.orEmpty(), key = { it.a }) { x ->
@@ -144,15 +146,18 @@ fun SurahReader(accountId: String, surah: Int, font: FontFamily, startAyah: Int?
                         }
                     })
             }
-            if (tools && !showOptions) Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Navy).padding(8.dp),
-                Arrangement.SpaceEvenly) {
-                TextButton(onExit) { Text("خروج", color = Gold) }
-                TextButton({ dark = !dark }) { Text("المظهر", color = Gold) }
-                TextButton({ showOptions = true }) { Text("خيارات", color = Gold) }
-                TextButton({
-                    val a = list.firstVisibleItemIndex + 1
-                    scope.launch { dao.save(Bookmark(accountId = accountId, s = surah, a = a, name = "قراءة اليوم")) }
-                }) { Text("علامة", color = Gold) }
+            if (tools && !showOptions) {
+                Box(contentAlignment = Alignment.BottomCenter) {
+                    Row(Modifier.fillMaxWidth().background(Navy).padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        TextButton(onExit) { Text("خروج", color = Gold) }
+                        TextButton({ dark = !dark }) { Text("المظهر", color = Gold) }
+                        TextButton({ showOptions = true }) { Text("خيارات", color = Gold) }
+                        TextButton({
+                            val a = list.firstVisibleItemIndex + 1
+                            scope.launch { dao.save(Bookmark(accountId = accountId, s = surah, a = a, name = "قراءة اليوم")) }
+                        }) { Text("علامة", color = Gold) }
+                    }
+                }
             }
         }
     }
