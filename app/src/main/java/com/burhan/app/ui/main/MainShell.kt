@@ -121,11 +121,9 @@ fun MainShell(user: UserEntity, settings: UserSettingsRepository, onLogout: () -
     val items = tabs.map { BottomBarItem(stringResource(it.labelRes), it.icon) }
 
     // Hide bottom bar on Quran routes (QuranSection + reader + about)
-    val hideBottomBar = remember(navController) {
-        derivedStateOf {
-            val route = navController.currentBackStackEntryAsState().value?.destination?.route
-            route?.startsWith("quran") == true
-        }
+    val hideBottomBar = derivedStateOf {
+        val route = backStackEntry?.destination?.route
+        route?.startsWith("quran") == true
     }
 
     val openCalendar: () -> Unit = {
