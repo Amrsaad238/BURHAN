@@ -43,6 +43,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
     @Query("DELETE FROM bookmark WHERE accountId=:u AND id=:id") suspend fun deleteBookmark(u: String, id: Long)
     @Query("SELECT * FROM note WHERE accountId=:u") suspend fun notes(u: String): List<Note>
     @Upsert suspend fun save(n: Note)
+    @Query("DELETE FROM note WHERE accountId=:u AND s=:s AND a=:a") suspend fun deleteNote(u: String, s: Int, a: Int)
 }
 
 @Database(entities = [Position::class, Bookmark::class, Note::class, Memo::class], version = 2, exportSchema = false)

@@ -72,7 +72,7 @@ fun SurahReader(accountId: String, surah: Int, font: FontFamily, startAyah: Int?
         OptionsScreen(onDismiss = { showOptions = false }) { option ->
             when (option) {
                 "resume" -> { /* already at current position */ }
-                "new" -> { list.scrollToItem(0); showOptions = false }
+                "new" -> { scope.launch { list.scrollToItem(0) }; showOptions = false }
                 "index" -> { showOptions = false; /* navigate to index - handled by parent */ }
                 "bookmarks" -> { showOptions = false; /* navigate to bookmarks - handled by parent */ }
             }
@@ -96,11 +96,11 @@ fun SurahReader(accountId: String, surah: Int, font: FontFamily, startAyah: Int?
         Column(Modifier.fillMaxSize()) {
             // Header with surah name and navigation
             if (!showOptions) {
-                Row(Modifier.fillMaxWidth().padding(8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                Row(modifier = Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = { /* handled by parent */ }) {
                         Text("← ${name(meta!!, surah - 1)}", color = Gold, fontSize = 14.sp)
                     }
-                    Column(Modifier.weight(1f), Arrangement.Center, Alignment.CenterHorizontally) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(surahName, color = ink, style = MaterialTheme.typography.titleMedium)
                         Text("آية $progress / $lastAyah", color = Gold, style = MaterialTheme.typography.bodySmall)
                     }
@@ -110,7 +110,7 @@ fun SurahReader(accountId: String, surah: Int, font: FontFamily, startAyah: Int?
                 }
             }
             if (showOptions) {
-                Box(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally)
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center)
             } else {
                 LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), state = list) {
                     items(ayahs.orEmpty(), key = { it.a }) { x ->

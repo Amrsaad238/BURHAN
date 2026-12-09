@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import com.burhan.quran.data.*
 import com.burhan.quran.domain.*
@@ -103,12 +104,12 @@ fun QuranSection(accountId: String, onExit: () -> Unit) {
                         Item("المصادر والحقوق") { screen = "sources" }
                     }
                 }
-                "index" -> Index(accountId, meta) { open = it }
-                "search" -> SearchScreen(meta, font) { open = it }
-                "ayah_by_ayah" -> AyahByAyahScreen(accountId, meta, font) { open = it }
-                "bookmarks" -> BookmarksScreen(accountId, dao, meta) { open = it }
-                "notes" -> NotesScreen(accountId, dao, meta) { open = it }
-                "favorites" -> FavoritesScreen(accountId, dao, meta) { open = it }
+                "index" -> meta?.let { Index(accountId, it) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
+                "search" -> meta?.let { SearchScreen(it, font) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
+                "ayah_by_ayah" -> meta?.let { AyahByAyahScreen(accountId, it, font) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
+                "bookmarks" -> meta?.let { BookmarksScreen(accountId, dao, it) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
+                "notes" -> meta?.let { NotesScreen(accountId, dao, it) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
+                "favorites" -> meta?.let { FavoritesScreen(accountId, dao, it) { open = it } } ?: Text("بيانات الفهرس غير متوفرة", color = Ivory)
                 "display_settings" -> DisplaySettingsScreen(accountId)
                 else -> Sources()
             }
@@ -316,13 +317,13 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
     }
     Column(Modifier.fillMaxSize().background(Navy).safeDrawingPadding().padding(16.dp)) {
         // Header with surah name and navigation
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(onClick = { if (surah > 1) surah-- }) { Text("←", color = Gold, fontSize = 24.sp) }
             Text("${name(meta, surah)} - آية ${ayah}/${ayahs?.size ?: "?"}", color = Ivory, style = MaterialTheme.typography.titleLarge)
             TextButton(onClick = { if (surah < 114) surah++ }) { Text("→", color = Gold, fontSize = 24.sp) }
         }
         if (loading) {
-            Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator(color = Gold)
                 Text("جاري التحميل...", color = Gold)
             }
@@ -340,7 +341,7 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
                             )
                         ) {
                             Column(Modifier.padding(16.dp)) {
-                                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                     Text(x.t, color = Ivory, fontFamily = font, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                                     Text("${x.a}", color = Gold, style = MaterialTheme.typography.bodySmall)
                                 }
@@ -355,7 +356,7 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
             }
         }
         // Bottom tools bar
-        Row(Modifier.fillMaxWidth().padding(top = 16.dp), Arrangement.SpaceEvenly) {
+        Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             TextButton(onClick = { go(Open(surah, ayah, true)) }) { Text("قراءة مستمرة", color = Gold) }
             TextButton(onClick = { surah = 1; ayah = 1 }) { Text("الفاتحة", color = Gold) }
         }
@@ -392,7 +393,7 @@ private fun BookmarksScreen(accountId: String, dao: QuranDao, meta: Meta, go: (O
                             Text("${name(meta, b.s)} - الآية ${b.a}", color = Ivory, style = MaterialTheme.typography.bodyLarge)
                             Text(b.name, color = Gold, style = MaterialTheme.typography.bodySmall)
                         }
-                        Column(Arrangement.SpaceEvenly) {
+                        Column(verticalArrangement = Arrangement.SpaceEvenly) {
                             TextButton(onClick = { go(Open(b.s, b.a, false)) }) { Text("انتقال", color = Gold) }
                             TextButton(onClick = {
                                 // Edit name
@@ -441,7 +442,6 @@ private fun NotesScreen(accountId: String, dao: QuranDao, meta: Meta, go: (Open)
                     selected = isSelected,
                     onClick = { selectedCategory = if (cat == "الكل") null else cat },
                     label = { Text(cat, color = if (isSelected) Ivory else Gold) },
-                    selectedColor = Gold,
                     modifier = Modifier.padding(4.dp)
                 )
             }
@@ -459,13 +459,13 @@ private fun NotesScreen(accountId: String, dao: QuranDao, meta: Meta, go: (Open)
                             Text("${name(meta, n.s)} - الآية ${n.a} [${n.category ?: "بدون"}]", color = Ivory, style = MaterialTheme.typography.bodyMedium)
                             Text(n.text, color = Gold, style = MaterialTheme.typography.bodySmall, maxLines = 2)
                         }
-                        Column(Arrangement.SpaceEvenly) {
+                        Column(verticalArrangement = Arrangement.SpaceEvenly) {
                             TextButton(onClick = { go(Open(n.s, n.a, false)) }) { Text("انتقال", color = Gold) }
                             TextButton(onClick = {
                                 // Edit note - simplified: just show dialog
                             }) { Text("تعديل", color = Gold) }
                             TextButton(onClick = {
-                                scope.launch { dao.deleteNote(n); notes = notes.filter { it != n } }
+                                scope.launch { dao.deleteNote(accountId, n.s, n.a); notes = notes.filter { it != n } }
                             }) { Text("حذف", color = Color.Red) }
                         }
                     }
@@ -513,7 +513,7 @@ private fun FavoritesScreen(accountId: String, dao: QuranDao, meta: Meta, go: (O
             }
         }
         if (favAyahs.isNotEmpty()) {
-            Text("الآيات المفضلة:", color = Ivory, style = MaterialTheme.typography.titleMedium).also { modifier = it.padding(top = 16.dp) }
+            Text("الآيات المفضلة:", color = Ivory, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 16.dp))
             LazyColumn {
                 items(favAyahs.sorted()) { key ->
                     val (s, a) = key.split(":").map { it.toInt() }
@@ -554,7 +554,7 @@ private fun DisplaySettingsScreen(accountId: String) {
         Spacer(Modifier.padding(16.dp))
         
         Text("الوضع الافتراضي للمصحف:", color = Ivory, style = MaterialTheme.typography.bodyLarge)
-        Row(Arrangement.SpaceEvenly) {
+        Row(horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("pages" to "صفحات", "continuous" to "متصل").forEach { (mode, label) ->
                 TextButton(
                     onClick = { defaultMode = mode },
@@ -568,7 +568,7 @@ private fun DisplaySettingsScreen(accountId: String) {
         Spacer(Modifier.padding(16.dp))
         
         Text("المظهر:", color = Ivory, style = MaterialTheme.typography.bodyLarge)
-        Row(Arrangement.SpaceEvenly) {
+        Row(horizontalArrangement = Arrangement.SpaceEvenly) {
             listOf("فاتح", "داكن", "راحة عين").forEachIndexed { i, label ->
                 TextButton(
                     onClick = { theme = i },
@@ -586,15 +586,15 @@ private fun DisplaySettingsScreen(accountId: String) {
         
         Spacer(Modifier.padding(16.dp))
         
-        Row(Arrangement.SpaceBetween) {
+        Row(horizontalArrangement = Arrangement.SpaceBetween) {
             Text("القراءة الليلية", color = Ivory)
             Switch(checked = nightMode, onCheckedChange = { nightMode = it }, colors = SwitchDefaults.colors(checkedThumbColor = Gold, checkedTrackColor = Gold))
         }
-        Row(Arrangement.SpaceBetween) {
+        Row(horizontalArrangement = Arrangement.SpaceBetween) {
             Text("الليلي التلقائي (وقت الغروب)", color = Ivory)
             Switch(checked = autoNight, onCheckedChange = { autoNight = it }, colors = SwitchDefaults.colors(checkedThumbColor = Gold, checkedTrackColor = Gold))
         }
-        Row(Arrangement.SpaceBetween) {
+        Row(horizontalArrangement = Arrangement.SpaceBetween) {
             Text("حركة التقليب", color = Ivory)
             Switch(checked = flipAnimation, onCheckedChange = { flipAnimation = it }, colors = SwitchDefaults.colors(checkedThumbColor = Gold, checkedTrackColor = Gold))
         }
