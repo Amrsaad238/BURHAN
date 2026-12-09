@@ -152,7 +152,6 @@ private fun Index(accountId: String, meta: Meta?, go: (Open) -> Unit) {
 }
 
 @Composable
-@Composable
 private fun NotesSearchScreen(accountId: String, dao: QuranDao, meta: Meta, go: (Open) -> Unit) {
     var q by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf(emptyList<Note>()) }
@@ -181,7 +180,6 @@ private fun NotesSearchScreen(accountId: String, dao: QuranDao, meta: Meta, go: 
     }
 }
 
-@Composable
 @Composable
 private fun NumberSearchScreen(meta: Meta, go: (Open) -> Unit) {
     var juz by remember { mutableStateOf("") }
@@ -351,12 +349,7 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
                             }
                         }.combinedClickable(
                             onClick = { ayah = x.a },
-                            onLongClick = { /* show interaction menu */ },
-                            onDoubleClick = null,
-                            onLongClickLabel = null,
-                            role = null,
-                            onClickLabel = null,
-                            enabled = true
+                            onLongClick = { /* show interaction menu */ }
                         )
                     }
                 }
