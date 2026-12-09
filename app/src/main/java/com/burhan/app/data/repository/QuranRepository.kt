@@ -23,8 +23,9 @@ sealed interface QuranLoadState {
 // Gson بيتخطى الـ constructor، فالحقول هنا nullable ونتحقق منها يدويًا
 private data class SurahJson(val id: Int?, val name: String?, val revelationType: String?, val ayahCount: Int?)
 private data class AyahJson(
-    val id: Int?, val surahId: Int?, val ayahNumber: Int?, val text: String?,
-    val juz: Int?, val hizb: Int?, val sajda: Boolean?
+    val s: Int?,      // رقم السورة
+    val a: Int?,      // رقم الآية
+    val t: String?    // النص
 )
 private data class TafsirJson(val ayahId: Int?, val text: String?, val source: String?)
 
@@ -35,17 +36,17 @@ private fun SurahJson.toEntity() = SurahEntity(
     ayahCount = requireNotNull(ayahCount) { "surahs.json: ayahCount مفقود للسورة $id" }
 )
 
-private fun AyahJson.toEntity(): AyahEntity {
-    val ayahText = requireNotNull(text?.takeIf { it.isNotBlank() }) { "ayahs.json: text مفقود للآية $id" }
+private fun AyahJson.toEntity(surahId: Int): AyahEntity {
+    val ayahText = requireNotNull(t?.takeIf { it.isNotBlank() }) { "ayahs.json: text مفقود للآية" }
     return AyahEntity(
-        id = requireNotNull(id) { "ayahs.json: id مفقود" },
-        surahId = requireNotNull(surahId) { "ayahs.json: surahId مفقود للآية $id" },
-        ayahNumber = requireNotNull(ayahNumber) { "ayahs.json: ayahNumber مفقود للآية $id" },
-        text = ayahText,
-        normalizedText = ArabicNormalizer.normalize(ayahText),
-        juz = juz ?: 0,
-        hizb = hizb ?: 0,
-        sajda = sajda ?: false
+        id = surahId * 10000 + (a ?: 0),
+        surahId = surahId,
+        ayahNumber = a ?: 0,
+        text = t ?: "",
+        normalizedText = ArabicNormalizer.normalize(t ?: ""),
+        juz = 0,
+        hizb = 0,
+        sajda = false
     )
 }
 
@@ -71,7 +72,7 @@ class QuranRepository(private val db: QuranDatabase) {
                     dao.insertSurahs(batch.map { it.toEntity() })
                 }
                 readJsonArrayInBatches<AyahJson>(context, "ayahs.json") { batch ->
-                    dao.insertAyahs(batch.map { it.toEntity() })
+                    dao.insertAyahs(batch.map { it.toEntity(it.s ?: 0) })
                 }
                 readJsonArrayInBatches<TafsirJson>(context, "tafsir.json") { batch ->
                 }
