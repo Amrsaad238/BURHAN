@@ -2,6 +2,7 @@ package com.burhan.quran.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.*
@@ -296,6 +297,7 @@ private fun SearchScreen(meta: Meta?, font: FontFamily, go: (Open) -> Unit) {
 
 private fun suraIndex(meta: Meta, name: String): Int = meta.suras.indexOfFirst { it.name == name } + 1
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, go: (Open) -> Unit) {
     val ctx = LocalContext.current
