@@ -132,9 +132,9 @@ private fun Index(accountId: String, meta: Meta?, go: (Open) -> Unit) {
                     go(Open(i + 1, 1, true))
                 }
             } else if (tab == 5) { // الملاحظات - بحث في الملاحظات
-                NotesSearchScreen(accountId, dao, meta, go)
+                item { NotesSearchScreen(accountId, dao, meta, go) }
             } else if (tab == 6) { // بحث برقم الجزء/الحزب
-                NumberSearchScreen(meta, go)
+                item { NumberSearchScreen(meta, go) }
             } else {
                 val refs = when (tab) {
                     1 -> meta.juz
@@ -335,7 +335,13 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
                     items(list) { x ->
                         val isSelected = x.a == ayah
                         Card(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                                .combinedClickable(
+                                    onClick = { ayah = x.a },
+                                    onLongClick = { /* show interaction menu */ }
+                                ),
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isSelected) Color(0xFF1E2A4F) else Color(0xFF141B3D)
                             )
@@ -347,10 +353,7 @@ private fun AyahByAyahScreen(accountId: String, meta: Meta?, font: FontFamily, g
                                 }
                                 Text("${name(meta, x.s)} - الآية ${x.a}" + (meta?.let { " - الصفحة ${it.page(x.s, x.a)}" } ?: ""), color = Gold, style = MaterialTheme.typography.bodySmall)
                             }
-                        }.combinedClickable(
-                            onClick = { ayah = x.a },
-                            onLongClick = { /* show interaction menu */ }
-                        )
+                        }
                     }
                 }
             }
